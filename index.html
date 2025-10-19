@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <a href="index.html" class="logo">
+                    <i class="fab fa-github"></i>
+                </a>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="index.html">Dashboard</a></li>
+                        <li><a href="views/pull-requests.html">Pull requests</a></li>
+                        <li><a href="views/issues.html">Issues</a></li>
+                        <li><a href="views/marketplace.html">Marketplace</a></li>
+                        <li><a href="views/explore.html">Explore</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search or jump to..." />
+                </div>
+                <nav>
+                    <ul class="nav-icons">
+                        <li><a href="views/notifications.html"><i class="fas fa-bell"></i></a></li>
+                        <li><a href="views/create.html"><i class="fas fa-plus"></i></a></li>
+                        <li><a href="views/profile.html"><i class="fas fa-user-circle"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="profile-header">
+                <img src="https://avatars.githubusercontent.com/u/583231?v=4" alt="Profile picture" class="avatar">
+                <div class="profile-info">
+                    <h1>John Doe</h1>
+                    <p>john-doe</p>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <ul>
+                    <li class="active"><a href="index.html">Overview</a></li>
+                    <li><a href="views/repositories.html">Repositories <span class="counter" id="repoCounter">0</span></a></li>
+                    <li><a href="views/projects.html">Projects <span class="counter">0</span></a></li>
+                    <li><a href="views/stars.html">Stars <span class="counter" id="starsCounter">0</span></a></li>
+                    <li><a href="views/followers.html">Followers <span class="counter">10</span></a></li>
+                    <li><a href="views/following.html">Following <span class="counter">15</span></a></li>
+                </ul>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-left">
+                    <input type="text" placeholder="Find a repository..." class="filter-input" id="searchInput">
+                </div>
+                <div class="filter-right">
+                    <select class="filter-select" id="typeFilter">
+                        <option value="all">Type: All</option>
+                        <option value="public">Type: Public</option>
+                        <option value="private">Type: Private</option>
+                    </select>
+                    <select class="filter-select" id="languageFilter">
+                        <option value="all">Language: All</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="python">Python</option>
+                    </select>
+                    <button class="sort-button" id="sortButton">
+                        <i class="fas fa-sort-alpha-down"></i> Sort
+                    </button>
+                </div>
+            </div>
+
+            <div class="repositories" id="repositoriesContainer">
+                <!-- Repository items will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for editing repository details -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Repository</h2>
+            <form id="editForm">
+                <input type="hidden" id="editRepoId">
+                <div class="form-group">
+                    <label for="editDescription">Description:</label>
+                    <textarea id="editDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editStars">Stars:</label>
+                    <input type="number" id="editStars" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="editForks">Forks:</label>
+                    <input type="number" id="editForks" min="0">
+                </div>
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="utils/dataLoader.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

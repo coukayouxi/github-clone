@@ -1,0 +1,63 @@
+{
+  "id": 1,
+  "name": "vue-next",
+  "fullName": "vuejs/vue-next",
+  "description": "Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web.",
+  "language": "TypeScript",
+  "stars": 23000,
+  "forks": 3700,
+  "watchers": 23000,
+  "issues": 502,
+  "updatedAt": "2023-01-15T12:30:00Z",
+  "owner": {
+    "login": "vuejs",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/6128107?s=200&v=4"
+  },
+  "branches": [
+    {
+      "name": "master",
+      "isDefault": true
+    },
+    {
+      "name": "dev"
+    },
+    {
+      "name": "feature/reactivity"
+    },
+    {
+      "name": "experimental/template-ref"
+    }
+  ],
+  "files": [
+    {
+      "name": "README.md",
+      "type": "file",
+      "path": "/README.md"
+    },
+    {
+      "name": "packages",
+      "type": "dir",
+      "path": "/packages"
+    },
+    {
+      "name": "package.json",
+      "type": "file",
+      "path": "/package.json"
+    },
+    {
+      "name": "pnpm-lock.yaml",
+      "type": "file",
+      "path": "/pnpm-lock.yaml"
+    },
+    {
+      "name": "rollup.config.js",
+      "type": "file",
+      "path": "/rollup.config.js"
+    },
+    {
+      "name": "scripts",
+      "type": "dir",
+      "path": "/scripts"
+    }
+  ]
+}

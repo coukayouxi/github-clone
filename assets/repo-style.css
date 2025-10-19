@@ -1,0 +1,235 @@
+/* 仓库详情页专用样式 */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+}
+
+.breadcrumb a {
+    color: #e1e4e8;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: white;
+}
+
+.breadcrumb span {
+    margin: 0 8px;
+    color: #e1e4e8;
+}
+
+.repo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e1e4e8;
+}
+
+.repo-title {
+    display: flex;
+    align-items: center;
+}
+
+.repo-title .avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.repo-title h1 {
+    font-size: 24px;
+    font-weight: 300;
+    color: #24292e;
+}
+
+.repo-actions .btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #1b1f2326;
+    background-color: #fafbfc;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+.star-btn {
+    background-color: #fffdef;
+    border-color: #dca847;
+    color: #735c0f;
+}
+
+.star-btn:hover {
+    background-color: #f9c513;
+}
+
+.fork-btn:hover {
+    background-color: #f6f8fa;
+}
+
+.repo-stats-bar {
+    border-bottom: 1px solid #e1e4e8;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+}
+
+.stats-list {
+    display: flex;
+    list-style: none;
+}
+
+.stat-item {
+    margin-right: 16px;
+    display: flex;
+    align-items: center;
+    color: #586069;
+}
+
+.stat-item i {
+    margin-right: 4px;
+}
+
+.stat-value {
+    font-weight: 600;
+}
+
+.repo-content {
+    display: flex;
+    margin-top: 20px;
+}
+
+.sidebar {
+    width: 250px;
+    margin-right: 20px;
+}
+
+.repo-nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.repo-nav li {
+    margin-bottom: 5px;
+}
+
+.repo-nav a {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    color: #586069;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.repo-nav a:hover {
+    background-color: #f6f8fa;
+    color: #0366d6;
+}
+
+.repo-nav a i {
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+.repo-nav .active a {
+    background-color: #f6f8fa;
+    color: #0366d6;
+    font-weight: 600;
+}
+
+.main-panel {
+    flex: 1;
+}
+
+.file-navigation {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.branch-selector {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    background-color: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    position: relative;
+}
+
+.branch-selector:hover {
+    background-color: #eaecef;
+}
+
+.branch-selector i {
+    margin-right: 5px;
+    color: #586069;
+}
+
+.branch-selector .fas.fa-caret-down {
+    margin-left: 5px;
+    margin-right: 0;
+}
+
+.file-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.file-list th,
+.file-list td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e1e4e8;
+}
+
+.file-list th {
+    font-weight: 600;
+    color: #586069;
+    font-size: 12px;
+}
+
+.file-list td {
+    font-size: 14px;
+}
+
+.file-link {
+    color: #0366d6;
+    text-decoration: none;
+}
+
+.file-link:hover {
+    text-decoration: underline;
+}
+
+.file-link i {
+    margin-right: 8px;
+    color: #586069;
+}
+
+.default-badge {
+    background-color: #d1d5da;
+    color: #24292e;
+    padding: 0 6px;
+    font-size: 12px;
+    border-radius: 2em;
+    margin-left: 6px;
+}
+
+@media (max-width: 768px) {
+    .repo-content {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 24px;
+    }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stars - GitHub Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <style>
+        .repo-list {
+            margin-top: 20px;
+        }
+        
+        .repo-item {
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+        }
+        
+        .repo-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .repo-avatar {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #f6f8fa;
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+        
+        .repo-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0366d6;
+            text-decoration: none;
+        }
+        
+        .repo-name:hover {
+            text-decoration: underline;
+        }
+        
+        .repo-description {
+            color: #586069;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .repo-stats {
+            display: flex;
+            font-size: 12px;
+            color: #586069;
+        }
+        
+        .repo-stat {
+            display: flex;
+            align-items: center;
+            margin-right: 16px;
+        }
+        
+        .repo-stat i {
+            margin-right: 4px;
+        }
+        
+        .repo-language {
+            background-color: #f1f8ff;
+            color: #0366d6;
+            padding: 0 7px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <i class="fab fa-github"></i>
+                </a>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="../index.html">Dashboard</a></li>
+                        <li><a href="pull-requests.html">Pull requests</a></li>
+                        <li><a href="issues.html">Issues</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="explore.html">Explore</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search or jump to..." />
+                </div>
+                <nav>
+                    <ul class="nav-icons">
+                        <li><a href="notifications.html"><i class="fas fa-bell"></i></a></li>
+                        <li><a href="create.html"><i class="fas fa-plus"></i></a></li>
+                        <li><a href="profile.html"><i class="fas fa-user-circle"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Stars</h1>
+            <p>Repositories you starred</p>
+            
+            <div class="repo-list">
+                <div class="repo-item">
+                    <div class="repo-header">
+                        <div class="repo-avatar">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <a href="repository.html?id=1" class="repo-name">vuejs/vue-next</a>
+                    </div>
+                    <p class="repo-description">Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web.</p>
+                    <div class="repo-stats">
+                        <span class="repo-language">JavaScript</span>
+                        <span class="repo-stat"><i class="fas fa-star"></i> 23.1k</span>
+                        <span class="repo-stat"><i class="fas fa-code-branch"></i> 3.7k</span>
+                    </div>
+                </div>
+                
+                <div class="repo-item">
+                    <div class="repo-header">
+                        <div class="repo-avatar">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <a href="repository.html?id=2" class="repo-name">facebook/react</a>
+                    </div>
+                    <p class="repo-description">A declarative, efficient, and flexible JavaScript library for building user interfaces.</p>
+                    <div class="repo-stats">
+                        <span class="repo-language">JavaScript</span>
+                        <span class="repo-stat"><i class="fas fa-star"></i> 19.2k</span>
+                        <span class="repo-stat"><i class="fas fa-code-branch"></i> 3.8k</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

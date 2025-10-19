@@ -1,0 +1,60 @@
+{
+  "id": 3,
+  "name": "three.js",
+  "fullName": "mrdoob/three.js",
+  "description": "JavaScript 3D Library.",
+  "language": "JavaScript",
+  "stars": 82000,
+  "forks": 32000,
+  "watchers": 82000,
+  "issues": 450,
+  "updatedAt": "2023-01-15T15:45:00Z",
+  "owner": {
+    "login": "mrdoob",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/97088?s=200&v=4"
+  },
+  "branches": [
+    {
+      "name": "master",
+      "isDefault": true
+    },
+    {
+      "name": "dev"
+    },
+    {
+      "name": "examples-update"
+    }
+  ],
+  "files": [
+    {
+      "name": "README.md",
+      "type": "file",
+      "path": "/README.md"
+    },
+    {
+      "name": "examples",
+      "type": "dir",
+      "path": "/examples"
+    },
+    {
+      "name": "src",
+      "type": "dir",
+      "path": "/src"
+    },
+    {
+      "name": "docs",
+      "type": "dir",
+      "path": "/docs"
+    },
+    {
+      "name": "package.json",
+      "type": "file",
+      "path": "/package.json"
+    },
+    {
+      "name": "webpack.config.js",
+      "type": "file",
+      "path": "/webpack.config.js"
+    }
+  ]
+}

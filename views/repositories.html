@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositories - GitHub Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <style>
+        .repo-list {
+            margin-top: 20px;
+        }
+        
+        .repo-item {
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px;
+            background-color: white;
+        }
+        
+        .repo-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .repo-item-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0366d6;
+            text-decoration: none;
+        }
+        
+        .repo-item-name:hover {
+            text-decoration: underline;
+        }
+        
+        .repo-item-description {
+            color: #586069;
+            margin-bottom: 12px;
+        }
+        
+        .repo-item-stats {
+            display: flex;
+            font-size: 12px;
+            color: #586069;
+        }
+        
+        .repo-item-stat {
+            margin-right: 16px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .repo-item-stat i {
+            margin-right: 4px;
+        }
+        
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        .search-box {
+            width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 6px 12px;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+        }
+        
+        .sort-options {
+            display: flex;
+        }
+        
+        .sort-btn {
+            background-color: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 5px 16px;
+            margin-left: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <i class="fab fa-github"></i>
+                </a>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="../index.html">Dashboard</a></li>
+                        <li><a href="pull-requests.html">Pull requests</a></li>
+                        <li><a href="issues.html">Issues</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="explore.html">Explore</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search or jump to..." />
+                </div>
+                <nav>
+                    <ul class="nav-icons">
+                        <li><a href="notifications.html"><i class="fas fa-bell"></i></a></li>
+                        <li><a href="create.html"><i class="fas fa-plus"></i></a></li>
+                        <li><a href="profile.html"><i class="fas fa-user-circle"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Find a repository...">
+                </div>
+                <div class="sort-options">
+                    <button class="sort-btn" id="sortByName">Name</button>
+                    <button class="sort-btn" id="sortByStars">Stars</button>
+                </div>
+            </div>
+            
+            <div class="repo-list" id="repoList">
+                <!-- Repositories will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="../utils/dataLoader.js"></script>
+    <script>
+        // 格式化数字显示（例如：1000 -> 1k）
+        function formatNumber(num) {
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'k';
+            }
+            return num.toString();
+        }
+
+        // 计算时间差并格式化显示
+        function timeAgo(date) {
+            const now = new Date();
+            const seconds = Math.floor((now - date) / 1000);
+            
+            let interval = Math.floor(seconds / 31536000);
+            if (interval > 1) return interval + ' years ago';
+            if (interval === 1) return '1 year ago';
+            
+            interval = Math.floor(seconds / 2592000);
+            if (interval > 1) return interval + ' months ago';
+            if (interval === 1) return '1 month ago';
+            
+            interval = Math.floor(seconds / 86400);
+            if (interval > 1) return interval + ' days ago';
+            if (interval === 1) return '1 day ago';
+            
+            interval = Math.floor(seconds / 3600);
+            if (interval > 1) return interval + ' hours ago';
+            if (interval === 1) return '1 hour ago';
+            
+            interval = Math.floor(seconds / 60);
+            if (interval > 1) return interval + ' minutes ago';
+            if (interval === 1) return '1 minute ago';
+            
+            return Math.floor(seconds) + ' seconds ago';
+        }
+
+        // 渲染仓库列表
+        function renderRepositories(repos) {
+            const repoListElement = document.getElementById('repoList');
+            if (!repoListElement) return;
+            
+            repoListElement.innerHTML = '';
+            
+            if (repos.length === 0) {
+                repoListElement.innerHTML = '<p>No repositories found.</p>';
+                return;
+            }
+            
+            repos.forEach(repo => {
+                const repoElement = document.createElement('div');
+                repoElement.className = 'repo-item';
+                repoElement.innerHTML = `
+                    <div class="repo-item-header">
+                        <a href="repository.html?id=${repo.id}" class="repo-item-name">${repo.fullName}</a>
+                    </div>
+                    <p class="repo-item-description">${repo.description || 'No description provided.'}</p>
+                    <div class="repo-item-stats">
+                        <span class="repo-item-stat">
+                            <i class="fas fa-star"></i> ${formatNumber(repo.stars)}
+                        </span>
+                        <span class="repo-item-stat">
+                            <i class="fas fa-code-branch"></i> ${formatNumber(repo.forks)}
+                        </span>
+                        <span class="repo-item-stat">
+                            <i class="fas fa-exclamation-circle"></i> ${repo.issues}
+                        </span>
+                        <span class="repo-item-stat">
+                            Updated ${timeAgo(new Date(repo.updatedAt))}
+                        </span>
+                    </div>
+                `;
+                repoListElement.appendChild(repoElement);
+            });
+        }
+
+        // 过滤仓库列表
+        function filterRepositories() {
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+            
+            const searchTerm = searchInput.value.toLowerCase();
+            const filteredRepos = dataLoader.getAllRepos().filter(repo => {
+                return repo.name.toLowerCase().includes(searchTerm) || 
+                       repo.description.toLowerCase().includes(searchTerm) ||
+                       repo.fullName.toLowerCase().includes(searchTerm);
+            });
+            
+            renderRepositories(filteredRepos);
+        }
+
+        // 按名称排序
+        function sortByName() {
+            const repos = [...dataLoader.getAllRepos()];
+            repos.sort((a, b) => a.name.localeCompare(b.name));
+            renderRepositories(repos);
+        }
+
+        // 按星数排序
+        function sortByStars() {
+            const repos = [...dataLoader.getAllRepos()];
+            repos.sort((a, b) => b.stars - a.stars);
+            renderRepositories(repos);
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', async function () {
+            try {
+                // 加载数据
+                await dataLoader.loadDefaultData();
+                
+                // 初始渲染
+                renderRepositories(dataLoader.getAllRepos());
+                
+                // 设置事件监听器
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    searchInput.addEventListener('input', filterRepositories);
+                }
+                
+                const sortByNameBtn = document.getElementById('sortByName');
+                if (sortByNameBtn) {
+                    sortByNameBtn.addEventListener('click', sortByName);
+                }
+                
+                const sortByStarsBtn = document.getElementById('sortByStars');
+                if (sortByStarsBtn) {
+                    sortByStarsBtn.addEventListener('click', sortByStars);
+                }
+            } catch (error) {
+                console.error('Error loading repositories:', error);
+                document.getElementById('repoList').innerHTML = '<p>Error loading repositories. Please try again later.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

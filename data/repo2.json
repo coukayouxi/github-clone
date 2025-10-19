@@ -1,0 +1,63 @@
+{
+  "id": 2,
+  "name": "react",
+  "fullName": "facebook/react",
+  "description": "A declarative, efficient, and flexible JavaScript library for building user interfaces.",
+  "language": "JavaScript",
+  "stars": 180000,
+  "forks": 37000,
+  "watchers": 180000,
+  "issues": 1200,
+  "updatedAt": "2023-01-14T09:15:00Z",
+  "owner": {
+    "login": "facebook",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/69631?s=200&v=4"
+  },
+  "branches": [
+    {
+      "name": "master",
+      "isDefault": true
+    },
+    {
+      "name": "dev"
+    },
+    {
+      "name": "experimental/new-renderer"
+    },
+    {
+      "name": "rfcs"
+    }
+  ],
+  "files": [
+    {
+      "name": "README.md",
+      "type": "file",
+      "path": "/README.md"
+    },
+    {
+      "name": "packages",
+      "type": "dir",
+      "path": "/packages"
+    },
+    {
+      "name": "package.json",
+      "type": "file",
+      "path": "/package.json"
+    },
+    {
+      "name": "yarn.lock",
+      "type": "file",
+      "path": "/yarn.lock"
+    },
+    {
+      "name": "fixtures",
+      "type": "dir",
+      "path": "/fixtures"
+    },
+    {
+      "name": "scripts",
+      "type": "dir",
+      "path": "/scripts"
+    }
+  ]
+}

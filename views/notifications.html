@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - GitHub Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <style>
+        .notification-list {
+            margin-top: 20px;
+        }
+        
+        .notification-item {
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .notification-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #f6f8fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .notification-title a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+        
+        .notification-title a:hover {
+            text-decoration: underline;
+        }
+        
+        .notification-meta {
+            font-size: 12px;
+            color: #586069;
+        }
+        
+        .filter-bar {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .filter-btn {
+            background-color: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 5px 12px;
+            margin-right: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .filter-btn.active {
+            background-color: #fffdef;
+            border-color: #dca847;
+            color: #735c0f;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <i class="fab fa-github"></i>
+                </a>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="../index.html">Dashboard</a></li>
+                        <li><a href="pull-requests.html">Pull requests</a></li>
+                        <li><a href="issues.html">Issues</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="explore.html">Explore</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search or jump to..." />
+                </div>
+                <nav>
+                    <ul class="nav-icons">
+                        <li><a href="notifications.html"><i class="fas fa-bell"></i></a></li>
+                        <li><a href="create.html"><i class="fas fa-plus"></i></a></li>
+                        <li><a href="profile.html"><i class="fas fa-user-circle"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Notifications</h1>
+            
+            <div class="filter-bar">
+                <div class="filter-btn active">Unread</div>
+                <div class="filter-btn">All</div>
+                <div class="filter-btn">Participating</div>
+            </div>
+            
+            <div class="notification-list">
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">
+                            <a href="pull-requests.html">JohnDoe</a> opened pull request <a href="pull-request-detail.html">#123: Add new feature</a> in <a href="repository.html?id=1">vuejs/vue-next</a>
+                        </div>
+                        <div class="notification-meta">2 hours ago</div>
+                    </div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">
+                            <a href="issues.html">JaneSmith</a> mentioned you in issue <a href="issue-detail.html">#45: Fix memory leak</a> in <a href="repository.html?id=2">facebook/react</a>
+                        </div>
+                        <div class="notification-meta">1 day ago</div>
+                    </div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">
+                            <a href="profile.html">BobJohnson</a> starred <a href="repository.html?id=3">tensorflow/tensorflow</a>
+                        </div>
+                        <div class="notification-meta">3 days ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

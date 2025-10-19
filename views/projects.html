@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - GitHub Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <style>
+        .empty-state {
+            text-align: center;
+            padding: 40px 0;
+            color: #586069;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #d1d5da;
+        }
+        
+        .btn {
+            background-color: #2ea44f;
+            color: white;
+            border: 1px solid rgba(27,31,35,0.15);
+            border-radius: 6px;
+            padding: 5px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2c974b;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <i class="fab fa-github"></i>
+                </a>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="../index.html">Dashboard</a></li>
+                        <li><a href="pull-requests.html">Pull requests</a></li>
+                        <li><a href="issues.html">Issues</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="explore.html">Explore</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search or jump to..." />
+                </div>
+                <nav>
+                    <ul class="nav-icons">
+                        <li><a href="notifications.html"><i class="fas fa-bell"></i></a></li>
+                        <li><a href="create.html"><i class="fas fa-plus"></i></a></li>
+                        <li><a href="profile.html"><i class="fas fa-user-circle"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Projects</h1>
+            
+            <div class="empty-state">
+                <i class="fas fa-project-diagram"></i>
+                <h3>No projects yet</h3>
+                <p>Projects help you organize and prioritize your work.</p>
+                <a href="create.html" class="btn">Create a project</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

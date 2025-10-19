@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repository - GitHub Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="../assets/repo-style.css">
+    <style>
+        .branch-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            border: 1px solid #d1d5da;
+            border-radius: 6px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+            z-index: 100;
+            width: 240px;
+            display: none;
+        }
+        
+        .branch-dropdown.show {
+            display: block;
+        }
+        
+        .branch-dropdown-header {
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #586069;
+            border-bottom: 1px solid #eaecef;
+        }
+        
+        .branch-search {
+            padding: 8px 12px;
+        }
+        
+        .branch-search input {
+            width: 100%;
+            padding: 5px 12px;
+            font-size: 14px;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+        }
+        
+        .branch-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .branch-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .branch-item:hover {
+            background-color: #f6f8fa;
+        }
+        
+        .branch-item.active {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .branch-item i {
+            margin-right: 8px;
+            color: #586069;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <i class="fab fa-github"></i>
+                </a>
+                <div class="breadcrumb" id="breadcrumb">
+                    <!-- 动态生成面包屑导航 -->
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search or jump to..." />
+                </div>
+                <nav>
+                    <ul class="nav-icons">
+                        <li><a href="notifications.html"><i class="fas fa-bell"></i></a></li>
+                        <li><a href="create.html"><i class="fas fa-plus"></i></a></li>
+                        <li><a href="profile.html"><i class="fas fa-user-circle"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="repo-header">
+                <div class="repo-title" id="repoTitle">
+                    <!-- 动态生成仓库标题 -->
+                </div>
+                <div class="repo-actions">
+                    <button class="btn star-btn" id="starBtn">
+                        <i class="fas fa-star"></i> Star
+                    </button>
+                    <button class="btn fork-btn" id="forkBtn">
+                        <i class="fas fa-code-branch"></i> Fork
+                    </button>
+                </div>
+            </div>
+
+            <div class="repo-stats-bar">
+                <ul class="stats-list" id="repoStats">
+                    <!-- 动态生成仓库统计信息 -->
+                </ul>
+            </div>
+
+            <div class="repo-content">
+                <div class="sidebar">
+                    <nav class="repo-nav" aria-label="Repository">
+                        <ul>
+                            <li class="active"><a href="#" title="View the code in this repository"><i class="fas fa-code"></i> Code</a></li>
+                            <li><a href="issues.html" title="View and manage issues"><i class="fas fa-exclamation-circle"></i> Issues</a></li>
+                            <li><a href="pull-requests.html" title="View and manage pull requests"><i class="fas fa-code-branch"></i> Pull requests</a></li>
+                            <li><a href="actions.html" title="View continuous integration workflows"><i class="fas fa-history"></i> Actions</a></li>
+                            <li><a href="projects.html" title="View project management boards"><i class="fas fa-project-diagram"></i> Projects</a></li>
+                            <li><a href="wiki.html" title="View the repository wiki"><i class="fas fa-users"></i> Wiki</a></li>
+                            <li><a href="insights.html" title="View repository statistics and insights"><i class="fas fa-chart-bar"></i> Insights</a></li>
+                            <li><a href="settings.html" title="Manage repository settings"><i class="fas fa-cog"></i> Settings</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="main-panel">
+                    <div class="file-navigation">
+                        <div class="branch-selector" id="branchSelector">
+                            <i class="fas fa-code-branch"></i>
+                            <span id="currentBranch">master</span>
+                            <i class="fas fa-caret-down"></i>
+                            
+                            <div class="branch-dropdown" id="branchDropdown">
+                                <div class="branch-dropdown-header">Switch branches/tags</div>
+                                <div class="branch-search">
+                                    <input type="text" id="branchSearch" placeholder="Find a branch/tag">
+                                </div>
+                                <div class="branch-list" id="branchList">
+                                    <!-- 动态生成分支列表 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="file-list" id="fileList">
+                        <!-- 动态生成文件列表 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/utils/dataLoader.js"></script>
+    <script src="/repo.js"></script>
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 确保数据加载完成后再加载仓库详情
+            dataLoader.loadDefaultData().then(() => {
+                loadRepoDetails();
+            }).catch((error) => {
+                console.error('Error loading data:', error);
+                loadRepoDetails(); // 即使有错误也尝试加载详情
+            });
+        });
+    </script>
+</body>
+</html>
